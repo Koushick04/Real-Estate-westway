@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-bg: #F8F6F3;
+  --color-luxury-card: #FFFFFF;
+  --color-luxury-primary: #202020;
+  --color-luxury-accent: #D8C3A5;
+  --color-luxury-secondary: #A78A7F;
+  --color-luxury-gold: #C5A880;
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", "Manrope", sans-serif;
+  --font-heading: "Cormorant Garamond", serif;
+  
+  --animate-slow-zoom: slow-zoom 25s infinite alternate ease-in-out;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-text-reveal: text-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-glow: pulse-glow 2s infinite ease-in-out;
+
+  @keyframes slow-zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes text-reveal {
+    from { clip-path: inset(100% 0 0 0); transform: translateY(30px); }
+    to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(216, 195, 165, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(216, 195, 165, 0.5); }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F6F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8C3A5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A78A7F;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #D8C3A5;
+  color: #202020;
+}
+
+/* Smooth Scrolling & Smooth cursor logic */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #F8F6F3;
+  color: #202020;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-luxury-bg);
+  color: var(--color-luxury-primary);
+  overflow-x: hidden;
+}
+
+/* Editorial Glassmorphism Details */
+.luxury-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.luxury-glass-dark {
+  background: rgba(32, 32, 32, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Luxurious Hover effects */
+.luxury-card-hover {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.luxury-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(167, 138, 127, 0.15);
+  border-color: #D8C3A5;
+}
+
+.luxury-button-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.luxury-button-hover::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(216,195,165,0.2) 0%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.luxury-button-hover:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Mouse Follower */
+.mouse-follower {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background-color: #202020;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.mouse-follower.hovering {
+  width: 40px;
+  height: 40px;
+  background-color: #D8C3A5;
+  mix-blend-mode: normal;
+  opacity: 0.15;
+}
+
+/* Custom Text Reveal Layouts */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Custom Dark Mode utilities (class based toggle support) */
+.dark-mode {
+  --color-luxury-bg: #121212;
+  --color-luxury-card: #1E1E1E;
+  --color-luxury-primary: #F8F6F3;
+  --color-luxury-accent: #D8C3A5;
+  --color-luxury-secondary: #A78A7F;
+  --color-luxury-gold: #C5A880;
+}
+.dark-mode body {
+  background-color: #121212;
+  color: #F8F6F3;
+}
+.dark-mode ::-webkit-scrollbar-track {
+  background: #121212;
+}
